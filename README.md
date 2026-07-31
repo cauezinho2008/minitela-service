@@ -1,36 +1,35 @@
 # minitela-service
 
-Configura um serviço systemd para executar o [open-minitela-R15M](https://github.com/rpelicia/open-minitela-R15M) automaticamente no **login** e ao **acordar da suspensão** em notebooks Positivo R15M/C15M.
+Sets up a systemd service to run [open-minitela-R15M](https://github.com/rpelicia/open-minitela-R15M) automatically on **login** and **wake from sleep** on Positivo R15M, C15M, and I15M notebooks.
 
-## Instalação
+## Installation
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/cauezinho2008/minitela-service/main/install.sh | bash
 ```
 
+### What the script does
 
-### O que o script faz
+1. Installs `python3-serial` (if needed)
+2. Downloads `minitela.py` from the upstream repo to `~/.local/bin/`
+3. Creates a **udev rule** (`/etc/udev/rules.d/99-minitela.rules`) for device access without `sudo`
+4. Creates and enables a **login service**: runs the script on graphical session start
+5. Creates and enables a **resume service**: runs the script after suspend/hibernate
 
-1. Instala `python3-serial` (se necessário)
-2. Baixa o `minitela.py` do repositório upstream para `~/.local/bin/`
-3. Cria regra **udev** (`/etc/udev/rules.d/99-minitela.rules`) para acesso ao dispositivo sem `sudo`
-4. Cria e ativa **serviço de login**: roda o script ao entrar na sessão gráfica
-5. Cria e ativa **serviço de resume**: roda o script após suspender/hibernar
-
-## Uso manual
+## Manual usage
 
 ```bash
-# Desliga a mini tela
+# Turn off the mini screen
 minitela.py 0
 
-# Brilho máximo com texto personalizado
+# Max brightness with custom text
 minitela.py 100 "Hello world"
 
-# Brilho mínimo com monitoramento contínuo da bateria
+# Min brightness with continuous battery monitoring
 nohup bash -c 'while true; do minitela.py 1; sleep 5; done' > /dev/null 2>&1 &
 ```
 
-## Verificar status dos serviços
+## Check service status
 
 ```bash
 # Login
@@ -40,7 +39,7 @@ systemctl --user status minitela.service
 sudo systemctl status minitela-resume.service
 ```
 
-## Desinstalar
+## Uninstall
 
 ```bash
 sudo systemctl disable --now minitela-resume.service
@@ -52,6 +51,6 @@ sudo udevadm control --reload-rules
 rm ~/.local/bin/minitela.py
 ```
 
-## Licença
+## License
 
 MIT

@@ -16,7 +16,7 @@ ok()  { echo -e "  ${GREEN}✓${NC} $1"; }
 err() { echo -e "  ${RED}✗${NC} $1"; exit 1; }
 
 echo "========================================"
-echo "  Minitela Auto-Service Installer"
+echo "  Minitela Auto-Service Installer (R15M / C15M / I15M)"
 echo "========================================"
 echo
 
