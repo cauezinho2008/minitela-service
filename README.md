@@ -5,10 +5,9 @@ Configura um serviço systemd para executar o [open-minitela-R15M](https://githu
 ## Instalação
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USER/minitela-service/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/cauezinho2008/minitela-service/main/install.sh | bash
 ```
 
-> Substitua `YOUR_USER` pelo seu nome de usuário do GitHub após criar o fork.
 
 ### O que o script faz
 
